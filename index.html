@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Matsluizin — Matemática Mental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid"></div>
+<header>
+  <div class="brand"><div class="logo">M</div><div><b>Matsluizin</b><small>MENTAL MATH</small></div></div>
+  <div class="topStats hidden" id="topStats">
+    <button class="coinWallet" id="coinWallet" title="Suas Luizin Coins"><span class="coinIcon">LC</span><strong id="coinBalance">0</strong><small>LC</small></button>
+    <div class="levelWidget"><div class="levelTop"><span>NÍVEL <b id="topLevel">1</b></span><span id="xpText">0 / 500 XP</span></div><div class="xpBar"><div id="xpFill"></div></div></div>
+  </div>
+  <div class="account"><span id="userEmail"></span><button id="logout" class="ghost hidden">Sair</button></div>
+</header>
+
+<main>
+<section id="auth" class="screen">
+  <div class="card auth">
+    <div class="eyebrow">TREINE SUA MENTE</div>
+    <h1>Fique mais rápido<br><span>nos cálculos.</span></h1>
+    <p>Resolva contas de cabeça, aumente o nível e tente bater seu recorde.</p>
+    <div class="tabs"><button class="tab active" data-auth="login">Entrar</button><button class="tab" data-auth="signup">Criar conta</button></div>
+    <form id="authForm">
+      <label>E-mail</label><input id="email" type="email" required placeholder="voce@email.com">
+      <label>Senha</label><input id="password" type="password" minlength="6" required placeholder="Mínimo 6 caracteres">
+      <button id="authBtn" class="primary" type="submit">ENTRAR</button>
+      <div id="authMsg" class="msg"></div>
+    </form>
+  </div>
+</section>
+
+<section id="menu" class="screen hidden">
+  <div class="hero">
+    <div><div class="eyebrow">DESAFIO DE CÁLCULO MENTAL</div><h1>Escolha seu <span>modo.</span></h1><p>Acertou? A próxima conta fica mais difícil. Errou? A sequência e o nível da partida voltam para o começo.</p></div>
+    <div class="record"><small>RECORDE</small><strong id="menuRecord">0</strong><span>acertos seguidos</span></div>
+  </div>
+  <div class="menuActions"><button class="shopButton" id="shopButton"><span>◈</span><div><b>LOJINHA</b><small>Pets & habilidades</small></div><em>→</em></button><div class="miniLevel"><div><small>NÍVEL DA CONTA</small><b id="menuLevel">1</b></div><div class="miniXp"><div id="menuXpFill"></div></div><span id="menuXpText">0 / 500 XP</span></div></div>
+  <div class="modes">
+    <button class="mode" data-mode="addition"><i>＋</i><div><b>Soma</b><small>Adição mental</small></div><em>01</em></button>
+    <button class="mode" data-mode="subtraction"><i>−</i><div><b>Subtração</b><small>Subtraia rápido</small></div><em>02</em></button>
+    <button class="mode" data-mode="multiplication"><i>×</i><div><b>Multiplicação</b><small>Multiplique de cabeça</small></div><em>03</em></button>
+    <button class="mode" data-mode="division"><i>÷</i><div><b>Divisão</b><small>Somente divisões exatas</small></div><em>04</em></button>
+    <button class="mode wide" data-mode="mixed"><i>⌘</i><div><b>Misto</b><small>Todas as operações</small></div><em>05</em></button>
+  </div>
+  <div class="rules"><div>⏱ <b>30 segundos</b><small>por conta</small></div><div>↑ <b>Nível crescente</b><small>a cada acerto</small></div><div>◆ <b>4 alternativas</b><small>1 correta + 3 erradas</small></div></div>
+</section>
+
+<section id="shop" class="screen hidden">
+  <div class="shopHead"><div><button id="shopBack" class="ghost">← Menu</button><div class="eyebrow">CENTRAL DE COMPANHEIROS</div><h1>Lo<span>jinha.</span></h1><p>Compre pets e use suas habilidades durante as partidas.</p></div><div class="shopWallet"><span class="coinIcon">LC</span><strong id="shopCoinBalance">0</strong><small>LUizIN COINS</small></div></div>
+  <div class="shopGrid" id="shopGrid"></div>
+  <div class="shopInfo"><div><b>COMO FUNCIONA?</b><p>Durante uma partida, seu pet pode eliminar alternativas erradas. Cada habilidade possui um cooldown. Pets mais raros são mais fortes e recarregam mais rápido.</p></div><div><b>PET ATIVO</b><div class="activePetBox" id="activePetBox">Nenhum pet ativo</div></div></div>
+  <div class="myPets"><div class="sectionTitle">MEUS PETS <span id="ownedCount">0</span></div><div class="ownedGrid" id="ownedGrid"></div></div>
+</section>
+
+<section id="game" class="screen hidden">
+  <div class="gamehead"><button id="back" class="ghost">← Menu</button><div class="stats"><div><small>MODO</small><b id="modeText"></b></div><div><small>NÍVEL</small><b id="levelText">1</b></div><div><small>SEQUÊNCIA</small><b id="streakText">0</b></div><div><small>RECORDE</small><b id="recordText">0</b></div></div></div>
+  <div class="gamePetBar"><div id="gamePetInfo">🐾 Nenhum pet equipado</div><button id="petPower" class="petPower" disabled>USAR PET <span id="petCooldown"></span></button></div>
+  <div class="timer"><div id="bar"></div></div><div class="seconds"><span id="seconds">30</span>s</div>
+  <div class="question"><small>CALCULE DE CABEÇA</small><strong id="questionText"></strong><div id="options" class="options"></div><div id="feedback"></div></div>
+</section>
+
+<section id="result" class="screen hidden">
+  <div class="card result">
+    <div class="resultIcon">✦</div><div class="eyebrow">FIM DA SEQUÊNCIA</div>
+    <h1 id="resultTitle">Boa!</h1><p id="resultText"></p>
+    <div class="coinReward"><span class="coinIcon big">LC</span><div><small>LUIZIN COINS GANHAS</small><strong id="rCoins">0</strong></div></div>
+    <div class="resultStats"><div><small>ACERTOS</small><b id="rStreak">0</b></div><div><small>RECORDE</small><b id="rRecord">0</b></div><div><small>NÍVEL DA CONTA</small><b id="rLevel">1</b></div></div>
+    <button id="again" class="primary">JOGAR NOVAMENTE</button><button id="resultShop" class="ghost full">IR PARA A LOJINHA</button><button id="resultMenu" class="ghost full">VOLTAR AO MENU</button>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
