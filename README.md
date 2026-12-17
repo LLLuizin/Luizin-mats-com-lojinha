@@ -1,5 +1,7 @@
 # Luizin Mats
 
+![Tela inicial do Luizin Mats](./portfolio-preview.png)
+
 Um jogo de matemática com progressão, recompensas e uma pequena loja virtual. A ideia é deixar a prática de operações básicas mais dinâmica, usando partidas curtas e metas que evoluem com o jogador.
 
 ## Funcionalidades
